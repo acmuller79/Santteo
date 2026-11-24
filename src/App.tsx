@@ -131,7 +131,7 @@ export default function App() {
             <button
               id="btn-banner-order"
               onClick={() => {
-                setSelectedBeerIdForOrder(promo?.targetBeerId || beers[0]?.id || 'pilsen-puro-malte');
+                setSelectedBeerIdForOrder(promo?.targetBeerId || beers[0]?.id || 'pilsen');
                 setIsOrderOpen(true);
               }}
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-xs uppercase tracking-wider shrink-0 transition-transform active:scale-95 shadow-md"

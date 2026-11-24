@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Beer,
   X,
@@ -38,21 +38,43 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
   config,
   initialBeerId
 }) => {
-  const [order, setOrder] = useState<OrderState>({
-    beerId: initialBeerId || beers[0]?.id || 'pilsen-puro-malte',
-    kegSize: '50L',
-    quantity: 1,
-    tapType: 'eletrica-220v',
-    eventDate: '',
-    eventTime: '12:00',
-    deliveryType: 'entrega',
-    customerName: '',
-    customerPhone: '',
-    deliveryAddress: '',
-    notes: '',
-    includeCups: true,
-    includeIce: false,
+  const [order, setOrder] = useState<OrderState>(() => {
+    const firstBeer = beers.find((b) => b.id === initialBeerId) || beers[0];
+    const defaultSize = firstBeer?.availableSizes.includes('50L') ? '50L' : (firstBeer?.availableSizes[0] || '30L');
+    return {
+      beerId: firstBeer?.id || 'pilsen',
+      kegSize: defaultSize,
+      quantity: 1,
+      tapType: 'eletrica-220v',
+      eventDate: '',
+      eventTime: '12:00',
+      deliveryType: 'entrega',
+      customerName: '',
+      customerPhone: '',
+      deliveryAddress: '',
+      notes: '',
+      includeCups: true,
+      includeIce: false,
+    };
   });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const targetBeer = beers.find((b) => b.id === initialBeerId) || beers[0];
+    if (!targetBeer) return;
+    setOrder((prev) => {
+      const nextBeerId = initialBeerId || prev.beerId || targetBeer.id;
+      const activeBeer = beers.find((b) => b.id === nextBeerId) || targetBeer;
+      const validSize = activeBeer.availableSizes.includes(prev.kegSize)
+        ? prev.kegSize
+        : (activeBeer.availableSizes[0] || '30L');
+      return {
+        ...prev,
+        beerId: activeBeer.id,
+        kegSize: validSize,
+      };
+    });
+  }, [isOpen, initialBeerId, beers]);
 
   if (!isOpen) return null;
 
@@ -117,7 +139,12 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
                   <button
                     key={beer.id}
                     type="button"
-                    onClick={() => setOrder({ ...order, beerId: beer.id })}
+                    onClick={() => {
+                      const nextSize = beer.availableSizes.includes(order.kegSize)
+                        ? order.kegSize
+                        : (beer.availableSizes[0] || '30L');
+                      setOrder({ ...order, beerId: beer.id, kegSize: nextSize });
+                    }}
                     className={`text-left p-3 rounded-2xl border transition-all flex items-start gap-3 ${
                       isSelected
                         ? 'bg-amber-500/15 border-amber-500 text-white shadow-md shadow-amber-500/10'
@@ -154,10 +181,10 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
-                2. Tamanho do Barril (30L ou 50L)
+                2. Tamanho do Barril ({selectedBeer.availableSizes.join(' ou ')})
               </label>
-              <div className="grid grid-cols-2 gap-2">
-                {(['30L', '50L'] as const).map((size) => {
+              <div className={`grid gap-2 ${selectedBeer.availableSizes.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {selectedBeer.availableSizes.map((size) => {
                   const isSelected = order.kegSize === size;
                   const price = size === '30L' ? selectedBeer.price30L || 380 : selectedBeer.price50L || 590;
 
@@ -173,7 +200,7 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
                       }`}
                     >
                       <div className="text-base font-black text-amber-300">{size}</div>
-                      <div className="text-[11px] font-bold text-white mt-0.5">{formatCurrency(price)}</div>
+                      <div className="text-[11px] font-bold text-white mt-0.5 tabular-nums">{formatCurrency(price)}</div>
                       <div className="text-[10px] text-stone-400 mt-0.5">
                         {size === '30L' ? 'aprox. 85 copos' : 'aprox. 145 copos'}
                       </div>

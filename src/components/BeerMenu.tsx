@@ -63,7 +63,7 @@ export const BeerMenu: React.FC<BeerMenuProps> = ({
             Todos os Estilos ({beers.length})
           </button>
 
-          {availableCategories.slice(0, 4).map((cat) => (
+          {availableCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
@@ -151,15 +151,25 @@ export const BeerMenu: React.FC<BeerMenuProps> = ({
 
             {/* Pricing (30L and 50L only) and Action Buttons */}
             <div className="pt-3 border-t border-stone-800/80">
-              <div className="grid grid-cols-2 gap-2 mb-3 text-xs">
-                <div className="text-center bg-stone-950 px-3 py-2 rounded-xl border border-stone-800">
-                  <span className="text-[10px] text-stone-400 block font-medium">Barril de 30 Litros</span>
-                  <strong className="text-white text-sm font-bold">{beer.price30L ? formatCurrency(beer.price30L) : 'Consulte'}</strong>
-                </div>
-                <div className="text-center bg-stone-950 px-3 py-2 rounded-xl border border-amber-500/40 shadow-sm">
-                  <span className="text-[10px] text-amber-400 block font-semibold">Barril de 50 Litros</span>
-                  <strong className="text-amber-400 text-sm font-bold">{beer.price50L ? formatCurrency(beer.price50L) : 'Consulte'}</strong>
-                </div>
+              <div className={`grid gap-2 mb-3 text-xs ${beer.availableSizes.includes('50L') ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {beer.availableSizes.includes('30L') && (
+                  <div className="text-center bg-stone-950 px-3 py-2 rounded-xl border border-stone-800">
+                    <span className="text-[10px] text-stone-400 block font-medium">
+                      {beer.id === 'xingu-dark-lager' ? 'Keg de 30 Litros' : 'Barril de 30 Litros'}
+                    </span>
+                    <strong className="text-white text-sm font-bold tabular-nums">
+                      {beer.price30L ? formatCurrency(beer.price30L) : 'Consulte'}
+                    </strong>
+                  </div>
+                )}
+                {beer.availableSizes.includes('50L') && (
+                  <div className="text-center bg-stone-950 px-3 py-2 rounded-xl border border-amber-500/40 shadow-sm">
+                    <span className="text-[10px] text-amber-400 block font-semibold">Barril de 50 Litros</span>
+                    <strong className="text-amber-400 text-sm font-bold tabular-nums">
+                      {beer.price50L ? formatCurrency(beer.price50L) : 'Consulte'}
+                    </strong>
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-2">
