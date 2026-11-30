@@ -175,7 +175,7 @@ export const QuickActionLinks: React.FC<QuickActionLinksProps> = ({
                 Ver Cardápio & Tabela de Preços
               </span>
               <p className="text-xs text-stone-400 mt-0.5">
-                Pilsen, Capivara Little IPA, Vila Weissbier, Chope de Vinho, Frida, Kewitz Wit siciliano e tangerina e barris 30L / 50L
+                Pilsen, Capivara Little IPA, Chope de Vinho, Frida, Kewitz Wit siciliano e tangerina (30L / 50L)
               </p>
             </div>
           </div>

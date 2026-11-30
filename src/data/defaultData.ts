@@ -42,7 +42,7 @@ export const DEFAULT_FAQS: FAQItem[] = [
   {
     id: 'faq-3',
     question: 'Quais tamanhos de barril estão disponíveis?',
-    answer: 'Trabalhamos com barris de 30 Litros e 50 Litros nos principais estilos (Pilsen, Capivara Little IPA, Chope de Vinho Edição Limitada, Frida e Kewitz Wit siciliano e tangerina), além de barril de 30 Litros na Vila Weissbier.'
+    answer: 'Trabalhamos com barris de 30 Litros e 50 Litros em todos os nossos estilos (Pilsen, Capivara Little IPA, Chope de Vinho Edição Limitada, Frida e Kewitz Wit siciliano e tangerina), garantindo o melhor padrão de qualidade e custo-benefício.'
   },
   {
     id: 'faq-4',
@@ -120,21 +120,6 @@ export const DEFAULT_BEERS: BeerProduct[] = [
     price50L: 850,
     temperature: '3°C a 5°C',
     pairings: 'Carnes defumadas, costela ao barbecue, queijos maturados e burgers gourmet',
-  },
-  {
-    id: 'vila-weissbier',
-    name: 'Vila Weissbier',
-    style: 'Weissbier',
-    tagline: 'Cerveja de trigo cremosa com notas de banana e cravo.',
-    description: 'Clássica receita de trigo não filtrada com corpo aveludado, turvação natural, espuma densa e aromas delicados frutados e de especiarias. Disponível em barril de 30L.',
-    abv: 5.2,
-    ibu: 14,
-    colorHex: '#DDA83A',
-    badge: 'Super Refrescante',
-    availableSizes: ['30L'],
-    price30L: 440,
-    temperature: '2°C a 4°C',
-    pairings: 'Peixes, frutos do mar, saladas e culinária alemã',
   },
   {
     id: 'chope-de-vinho',
