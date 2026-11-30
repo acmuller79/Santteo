@@ -42,7 +42,7 @@ export const DEFAULT_FAQS: FAQItem[] = [
   {
     id: 'faq-3',
     question: 'Quais tamanhos de barril estão disponíveis?',
-    answer: 'Trabalhamos com barris de 30 Litros e 50 Litros nos principais estilos (Pilsen, Capivara Little IPA, Chope de Vinho Edição Limitada, Frida e Witbier da Kewitz), além de barril de 30 Litros na Vila Weissbier.'
+    answer: 'Trabalhamos com barris de 30 Litros e 50 Litros nos principais estilos (Pilsen, Capivara Little IPA, Chope de Vinho Edição Limitada, Frida e Kewitz Wit siciliano e tangerina), além de barril de 30 Litros na Vila Weissbier.'
   },
   {
     id: 'faq-4',
@@ -98,7 +98,7 @@ export const DEFAULT_BEERS: BeerProduct[] = [
     abv: 4.8,
     ibu: 12,
     colorHex: '#E5A93C',
-    badge: '30L e 50L',
+    badge: 'Campeão de Vendas',
     availableSizes: ['30L', '50L'],
     price30L: 405,
     price50L: 650,
@@ -109,12 +109,12 @@ export const DEFAULT_BEERS: BeerProduct[] = [
     id: 'capivara-little-ipa',
     name: 'Capivara Little IPA',
     style: 'American IPA',
-    tagline: 'Sucesso absoluto de vendas! Cítrica, aromática e marcante.',
+    tagline: 'Cítrica, aromática e com amargor marcante.',
     description: 'Uma American IPA vibrante com aromas intensos de frutas tropicais e cítricas, amargor equilibrado e final seco refrescante. Disponível em barris de 30L e 50L.',
     abv: 6.6,
     ibu: 65,
     colorHex: '#C67A1D',
-    badge: 'Campeã de Vendas',
+    badge: '30L e 50L',
     availableSizes: ['30L', '50L'],
     price30L: 510,
     price50L: 850,
@@ -170,10 +170,10 @@ export const DEFAULT_BEERS: BeerProduct[] = [
   },
   {
     id: 'witbier-kewitz',
-    name: 'Witbier da Kewitz',
+    name: 'Kewitz Wit siciliano e tangerina',
     style: 'Witbier',
-    tagline: 'Leve, refrescante com toque cítrico e especiarias.',
-    description: 'Cerveja de trigo leve e extremamente refrescante, com notas delicadas de casca de laranja e especiarias. Perfeita para dias quentes e eventos descontraídos. Disponível em barris de 30L e 50L.',
+    tagline: 'Leve e refrescante com limão siciliano e tangerina.',
+    description: 'Cerveja de trigo belga leve e extremamente refrescante, elaborada com notas cítricas marcantes de limão siciliano e tangerina. Perfeita para dias quentes e eventos descontraídos. Disponível em barris de 30L e 50L.',
     abv: 4.8,
     ibu: 12,
     colorHex: '#E6B94D',
