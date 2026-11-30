@@ -155,7 +155,7 @@ export const BeerMenu: React.FC<BeerMenuProps> = ({
                 {beer.availableSizes.includes('30L') && (
                   <div className="text-center bg-stone-950 px-3 py-2 rounded-xl border border-stone-800">
                     <span className="text-[10px] text-stone-400 block font-medium">
-                      {beer.id === 'xingu-dark-lager' ? 'Keg de 30 Litros' : 'Barril de 30 Litros'}
+                      Barril de 30 Litros
                     </span>
                     <strong className="text-white text-sm font-bold tabular-nums">
                       {beer.price30L ? formatCurrency(beer.price30L) : 'Consulte'}

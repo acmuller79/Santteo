@@ -36,11 +36,31 @@ export const Header: React.FC<HeaderProps> = ({ config, onOpenOrder }) => {
 
   return (
     <header id="main-header" className="relative overflow-hidden bg-gradient-to-b from-stone-900 via-stone-900 to-stone-950 text-white border-b border-amber-500/20 shadow-xl">
-      {/* Subtle glowing ambient backdrop */}
+      {/* Left side wallpaper (white-script Cervejaria Blumenau logo) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 w-[33%] sm:w-[37%] opacity-45 brightness-125 mix-blend-screen pointer-events-none bg-repeat bg-center bg-[length:135px_135px] sm:bg-[length:230px_230px]"
+        style={{
+          backgroundImage: "url('/assets/aistudio/SAVE_20261124_193149_b914e648.jpg')",
+          maskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 55%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 55%, transparent 100%)',
+        }}
+      />
+      {/* Right side wallpaper (white-script Cervejaria Blumenau logo) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 right-0 w-[33%] sm:w-[37%] opacity-45 brightness-125 mix-blend-screen pointer-events-none bg-repeat bg-center bg-[length:135px_135px] sm:bg-[length:230px_230px]"
+        style={{
+          backgroundImage: "url('/assets/aistudio/SAVE_20261124_193149_b914e648.jpg')",
+          maskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 55%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 55%, transparent 100%)',
+        }}
+      />
+      {/* Subtle glowing ambient backdrop for central Santtêo logo */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/15 via-transparent to-transparent pointer-events-none" />
 
       {/* Top utility bar */}
-      <div className="max-w-4xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between text-xs text-stone-400 border-b border-stone-800/80">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between text-xs text-stone-400 border-b border-stone-800/80">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -66,60 +86,33 @@ export const Header: React.FC<HeaderProps> = ({ config, onOpenOrder }) => {
 
       {/* Hero profile container */}
       <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10 text-center relative z-10">
-        {/* Brand Icon / Logo Avatar with Partner Logos */}
-        <div className="flex items-end justify-center gap-3 sm:gap-6 mb-6">
-          {/* Left Secondary Logo (Cervejaria Blumenau Blue) */}
-          <div className="translate-y-2 sm:translate-y-3 shrink-0">
-            <div className="w-[72px] h-[72px] sm:w-24 sm:h-24 rounded-2xl bg-black border border-amber-500/30 shadow-lg shadow-black/60 overflow-hidden flex items-center justify-center">
-              <img
-                src="/assets/aistudio/SAVE_20261124_193140_ea58dbb8.jpg"
-                alt="Cervejaria Blumenau"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-contain scale-[1.42] transition-transform duration-300 hover:scale-[1.5]"
-              />
+        {/* Main Central Santtêo Logo (Highlighted Centerpiece) */}
+        <div className="relative inline-block mb-5">
+          <div className="w-36 h-44 sm:w-44 sm:h-52 mx-auto rounded-3xl bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-300 p-1.5 shadow-[0_0_50px_rgba(245,158,11,0.3)] ring-4 ring-stone-900/90">
+            <div className="w-full h-full bg-stone-950 rounded-[20px] flex flex-col items-center justify-center relative overflow-hidden">
+              {config.logoUrl ? (
+                <img
+                  src={config.logoUrl}
+                  alt={config.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-contain object-center transform hover:scale-105 transition-transform duration-300 p-1"
+                />
+              ) : (
+                <>
+                  {/* Foam aesthetic effect */}
+                  <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-amber-100 to-amber-200/90 rounded-t-[20px] flex items-center justify-center">
+                    <div className="w-full h-1 bg-white/40 rounded-full" />
+                  </div>
+                  <Beer className="w-10 h-10 sm:w-12 sm:h-12 text-amber-400 mt-2 stroke-[1.8]" />
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-amber-300/80 mt-1">CHOPP</span>
+                </>
+              )}
             </div>
           </div>
 
-          {/* Main Central Santtêo Logo (Highlighted & Higher) */}
-          <div className="relative inline-block -translate-y-1 shrink-0">
-            <div className="w-32 h-40 sm:w-36 sm:h-44 mx-auto rounded-3xl bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-300 p-1 shadow-2xl shadow-amber-500/25 ring-4 ring-stone-800">
-              <div className="w-full h-full bg-stone-950 rounded-[22px] flex flex-col items-center justify-center relative overflow-hidden">
-                {config.logoUrl ? (
-                  <img
-                    src={config.logoUrl}
-                    alt={config.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain object-center transform hover:scale-105 transition-transform duration-300 p-1"
-                  />
-                ) : (
-                  <>
-                    {/* Foam aesthetic effect */}
-                    <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-amber-100 to-amber-200/90 rounded-t-[22px] flex items-center justify-center">
-                      <div className="w-full h-1 bg-white/40 rounded-full" />
-                    </div>
-                    <Beer className="w-10 h-10 sm:w-12 sm:h-12 text-amber-400 mt-2 stroke-[1.8]" />
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-amber-300/80 mt-1">CHOPP</span>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <div className="absolute -bottom-2 -right-1 bg-emerald-500 text-stone-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1 border border-stone-900">
-              <Sparkles className="w-2.5 h-2.5" />
-              OFICIAL
-            </div>
-          </div>
-
-          {/* Right Secondary Logo (Cervejaria Blumenau Cream) */}
-          <div className="translate-y-2 sm:translate-y-3 shrink-0">
-            <div className="w-[72px] h-[72px] sm:w-24 sm:h-24 rounded-2xl bg-black border border-amber-500/30 shadow-lg shadow-black/60 overflow-hidden flex items-center justify-center">
-              <img
-                src="/assets/aistudio/SAVE_20261124_193149_b914e648.jpg"
-                alt="Cervejaria Blumenau 2015"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-contain scale-[1.42] transition-transform duration-300 hover:scale-[1.5]"
-              />
-            </div>
+          <div className="absolute -bottom-2 -right-1 bg-emerald-500 text-stone-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1 border border-stone-900">
+            <Sparkles className="w-2.5 h-2.5" />
+            OFICIAL
           </div>
         </div>
 
@@ -143,15 +136,15 @@ export const Header: React.FC<HeaderProps> = ({ config, onOpenOrder }) => {
         </div>
 
         {/* Primary Call to Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-lg mx-auto">
           <a
             id="btn-header-whatsapp"
             href={directWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-sm shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+            className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-sm shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
           >
-            <span className="relative flex h-2.5 w-2.5">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-stone-950 opacity-50"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-stone-950"></span>
             </span>
@@ -162,9 +155,9 @@ export const Header: React.FC<HeaderProps> = ({ config, onOpenOrder }) => {
           <button
             id="btn-header-order"
             onClick={onOpenOrder}
-            className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+            className="w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
           >
-            <Beer className="w-4 h-4" />
+            <Beer className="w-4 h-4 shrink-0" />
             <span>Monte seu Pedido</span>
           </button>
         </div>
