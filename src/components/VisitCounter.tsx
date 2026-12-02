@@ -62,9 +62,9 @@ export const VisitCounter: React.FC = () => {
     <div
       id="site-visit-counter"
       aria-label={`Contador de visitas: ${formattedCount}`}
-      className="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 pointer-events-none select-none flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-900/75 border border-stone-800/80 text-stone-400 backdrop-blur-sm shadow-sm text-[11px] font-medium"
+      className="inline-flex items-center gap-1.5 text-[11px] text-stone-500 select-none"
     >
-      <Eye className="w-3 h-3 text-stone-500 shrink-0" />
+      <Eye className="w-3 h-3 text-stone-600 shrink-0" />
       <span className="tabular-nums">
         {formattedCount} {count === 1 ? 'visita' : 'visitas'}
       </span>

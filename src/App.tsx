@@ -188,9 +188,6 @@ export default function App() {
       {/* Floating WhatsApp Action Button */}
       <FloatingWhatsApp config={config} />
 
-      {/* Discreet Bottom-Left Visit Counter */}
-      <VisitCounter />
-
       {/* Modals */}
       <OrderSimulator
         isOpen={isOrderOpen}
@@ -240,6 +237,10 @@ export default function App() {
           <p className="text-[10px] text-stone-500">
             Beba com moderação. Proibida a venda de bebidas alcoólicas para menores de 18 anos (Lei 8.069/90).
           </p>
+
+          <div className="pt-1">
+            <VisitCounter />
+          </div>
         </div>
       </footer>
     </div>
