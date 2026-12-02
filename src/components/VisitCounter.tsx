@@ -4,8 +4,20 @@ import { Eye } from 'lucide-react';
 const LOCAL_VISITS_KEY = 'santteo_site_visits_fallback';
 let hasCountedCurrentLoad = false;
 
+function readCachedVisits(): number {
+  try {
+    const raw = Number(localStorage.getItem(LOCAL_VISITS_KEY) || '0');
+    if (Number.isFinite(raw) && raw > 0) {
+      return Math.floor(raw);
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return 1;
+}
+
 export const VisitCounter: React.FC = () => {
-  const [count, setCount] = useState<number | null>(null);
+  const [count, setCount] = useState<number>(() => readCachedVisits());
 
   useEffect(() => {
     let active = true;
@@ -21,10 +33,16 @@ export const VisitCounter: React.FC = () => {
           cache: 'no-store',
         });
 
-        if (res.ok) {
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
           const data = (await res.json()) as { count?: unknown };
           if (active && typeof data.count === 'number' && Number.isFinite(data.count)) {
             setCount(data.count);
+            try {
+              localStorage.setItem(LOCAL_VISITS_KEY, String(data.count));
+            } catch {
+              // Ignore storage restrictions
+            }
             return;
           }
         }
@@ -35,7 +53,7 @@ export const VisitCounter: React.FC = () => {
       // Graceful fallback for static environments
       try {
         const stored = Number(localStorage.getItem(LOCAL_VISITS_KEY) || '0');
-        const nextCount = shouldIncrement ? stored + 1 : stored;
+        const nextCount = shouldIncrement ? stored + 1 : Math.max(1, stored);
         if (shouldIncrement) {
           localStorage.setItem(LOCAL_VISITS_KEY, String(nextCount));
         }
@@ -54,17 +72,15 @@ export const VisitCounter: React.FC = () => {
     };
   }, []);
 
-  if (count === null) return null;
-
   const formattedCount = new Intl.NumberFormat('pt-BR').format(count);
 
   return (
     <div
       id="site-visit-counter"
       aria-label={`Contador de visitas: ${formattedCount}`}
-      className="inline-flex items-center gap-1.5 text-[11px] text-stone-500 select-none"
+      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-stone-900/75 border border-stone-800/90 text-stone-400 text-[11px] font-medium select-none"
     >
-      <Eye className="w-3 h-3 text-stone-600 shrink-0" />
+      <Eye className="w-3.5 h-3.5 text-amber-400/80 shrink-0" />
       <span className="tabular-nums">
         {formattedCount} {count === 1 ? 'visita' : 'visitas'}
       </span>
