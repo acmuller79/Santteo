@@ -24,6 +24,7 @@ import { ChoppCalculator } from './components/ChoppCalculator';
 import { BeerMenu } from './components/BeerMenu';
 import { BusinessInfo } from './components/BusinessInfo';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { VisitCounter } from './components/VisitCounter';
 import { buildDirectWhatsAppUrl, formatPhoneDisplay } from './utils/whatsapp';
 
 export default function App() {
@@ -186,6 +187,9 @@ export default function App() {
 
       {/* Floating WhatsApp Action Button */}
       <FloatingWhatsApp config={config} />
+
+      {/* Discreet Bottom-Left Visit Counter */}
+      <VisitCounter />
 
       {/* Modals */}
       <OrderSimulator
