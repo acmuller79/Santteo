@@ -53,7 +53,7 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
       customerPhone: '',
       deliveryAddress: '',
       notes: '',
-      includeCups: true,
+      cupsPacks: 0,
       includeIce: false,
     };
   });
@@ -89,7 +89,7 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
   }
 
   let totalEstimate = basePrice * order.quantity;
-  if (order.includeCups) totalEstimate += 15 * order.quantity;
+  totalEstimate += 15 * order.cupsPacks;
 
   const handleSendToWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
@@ -262,17 +262,47 @@ export const OrderSimulator: React.FC<OrderSimulatorProps> = ({
               </div>
             </div>
 
-            {/* Extras Checkboxes */}
-            <div className="flex flex-wrap items-center gap-4 mt-3 pt-3 border-t border-stone-800">
-              <label className="flex items-center gap-2 text-xs text-stone-300 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={order.includeCups}
-                  onChange={(e) => setOrder({ ...order, includeCups: e.target.checked })}
-                  className="rounded border-stone-700 text-amber-500 focus:ring-amber-500 bg-stone-950 w-4 h-4"
-                />
-                <span>Incluir pacote de 50 copos descartáveis 400ml (+R$ 15)</span>
-              </label>
+            {/* Cup Packs Selector */}
+            <div className="mt-3 pt-3 border-t border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-semibold text-stone-200">
+                  Copos descartáveis 400ml
+                </div>
+                <div className="text-[11px] text-stone-400">
+                  Pacote com 50 unidades • {formatCurrency(15)} por pacote
+                </div>
+              </div>
+              <div className="flex items-center gap-3 bg-stone-950/60 border border-stone-800 rounded-2xl p-1.5 sm:min-w-[230px]">
+                <button
+                  id="btn-cups-minus"
+                  type="button"
+                  onClick={() => setOrder({ ...order, cupsPacks: Math.max(0, order.cupsPacks - 1) })}
+                  disabled={order.cupsPacks === 0}
+                  aria-label="Diminuir pacotes de copos"
+                  className="w-9 h-9 rounded-xl bg-stone-800 hover:bg-stone-700 disabled:opacity-40 disabled:hover:bg-stone-800 text-white flex items-center justify-center transition-colors"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <div className="flex-1 text-center">
+                  <div className="font-bold text-sm text-white tabular-nums">
+                    {order.cupsPacks} {order.cupsPacks === 1 ? 'pacote' : 'pacotes'}
+                  </div>
+                  <div className="text-[10px] text-amber-400 tabular-nums">
+                    {order.cupsPacks > 0
+                      ? `${order.cupsPacks * 50} un. (+${formatCurrency(order.cupsPacks * 15)})`
+                      : 'Sem copos'}
+                  </div>
+                </div>
+                <button
+                  id="btn-cups-plus"
+                  type="button"
+                  onClick={() => setOrder({ ...order, cupsPacks: order.cupsPacks + 1 })}
+                  aria-label="Aumentar pacotes de copos"
+                  className="w-9 h-9 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
 

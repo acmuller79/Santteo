@@ -99,7 +99,7 @@ export interface OrderState {
   customerPhone: string;
   deliveryAddress: string;
   notes: string;
-  includeCups: boolean;
+  cupsPacks: number;
   includeIce?: boolean;
 }
 

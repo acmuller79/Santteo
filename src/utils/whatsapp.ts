@@ -72,7 +72,9 @@ export function generateOrderWhatsAppMessage(
     ``,
     `🔌 *EQUIPAMENTO & ACESSÓRIOS:*`,
     `• Chopeira: ${tapNames[order.tapType] || 'Chopeira Elétrica 220V'}`,
-    order.includeCups ? `• Incluir Copos descartáveis 400ml: Sim` : ``,
+    order.cupsPacks > 0
+      ? `• Copos descartáveis 400ml: *${order.cupsPacks} ${order.cupsPacks === 1 ? 'pacote' : 'pacotes'} (${order.cupsPacks * 50} un.)*`
+      : `• Copos descartáveis 400ml: Não incluir`,
     ``,
     `📅 *DATA & LOCAL DO EVENTO:*`,
     `• Data do Evento: *${order.eventDate || 'A combinar'}*`,
