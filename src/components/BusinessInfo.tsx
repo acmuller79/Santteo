@@ -12,7 +12,7 @@ import {
   MapPin
 } from 'lucide-react';
 import { DistributorConfig } from '../types';
-import { FREQUENT_QUESTIONS } from '../data/defaultData';
+import { FREQUENT_QUESTIONS } from '../config/catalogData';
 
 interface BusinessInfoProps {
   config: DistributorConfig;

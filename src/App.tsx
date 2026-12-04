@@ -16,7 +16,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { DistributorConfig, BeerProduct, TrustBadge } from './types';
-import { DEFAULT_CONFIG, DEFAULT_BEERS, DEFAULT_TRUST_BADGES } from './data/defaultData';
+import { DEFAULT_CONFIG, DEFAULT_BEERS, DEFAULT_TRUST_BADGES } from './config/catalogData';
 import { Header } from './components/Header';
 import { QuickActionLinks } from './components/QuickActionLinks';
 import { OrderSimulator } from './components/OrderSimulator';
