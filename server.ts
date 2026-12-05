@@ -52,6 +52,37 @@ function persistCount(): void {
     });
 }
 
+const COUNTER_BASE_URL = 'https://abacus.jasoncameron.dev';
+const COUNTER_NAMESPACE = 'santteo-chopp-balneario';
+const COUNTER_KEY = 'site-visits';
+
+async function fetchGlobalCounter(increment: boolean): Promise<number | null> {
+  const action = increment ? 'hit' : 'get';
+  try {
+    const response = await fetch(
+      `${COUNTER_BASE_URL}/${action}/${COUNTER_NAMESPACE}/${COUNTER_KEY}`,
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(3500),
+      }
+    );
+    if (!increment && response.status === 404) {
+      return 0;
+    }
+    if (!response.ok) {
+      return null;
+    }
+    const data = (await response.json()) as { value?: unknown };
+    if (typeof data.value === 'number' && Number.isFinite(data.value) && data.value >= 0) {
+      return Math.floor(data.value);
+    }
+  } catch {
+    // Fallback to local counter below
+  }
+  return null;
+}
+
 async function startServer() {
   const app = express();
   const port = Number(process.env.PORT) || 3000;
@@ -59,13 +90,23 @@ async function startServer() {
 
   app.use(express.json());
 
-  app.get('/api/visits', (_req: Request, res: Response) => {
+  app.get('/api/visits', async (_req: Request, res: Response) => {
+    const remoteCount = await fetchGlobalCounter(false);
+    if (remoteCount !== null && remoteCount > visitCount) {
+      visitCount = remoteCount;
+      persistCount();
+    }
     res.setHeader('Cache-Control', 'no-store');
     res.json({ count: visitCount });
   });
 
-  app.post('/api/visits', (_req: Request, res: Response) => {
-    visitCount += 1;
+  app.post('/api/visits', async (_req: Request, res: Response) => {
+    const remoteCount = await fetchGlobalCounter(true);
+    if (remoteCount !== null) {
+      visitCount = remoteCount;
+    } else {
+      visitCount += 1;
+    }
     persistCount();
     res.setHeader('Cache-Control', 'no-store');
     res.json({ count: visitCount });
